@@ -29,12 +29,12 @@ object PaymentParser {
     )
 
     private val payerRe = Regex(
-        """\bfrom\s+([A-Za-z][A-Za-z .'&-]{1,40}?)(?=\s+(?:on|via|in|to|at|for|upi|a/c|ac|ref|vpa)\b|\s*[.,!(\n]|\s*$)""",
+        """\bfrom\s+([A-Za-z][A-Za-z .'&-]{1,40}?)(?=\s+(?:on|via|in|to|at|for|upi|a/c|ac|ref|vpa)\b|\s*[.,!(\n·|:;]|\s+-|\s*$)""",
         RegexOption.IGNORE_CASE,
     )
 
     private val refRe = Regex(
-        """(?:upi\s*ref(?:erence)?\.?\s*(?:no\.?|number|id)?|utr(?:\s*no\.?)?|rrn|ref(?:erence)?\s*(?:no\.?|number|id))\D{0,6}(\d{12})\b""",
+        """(?:upi\s*ref(?:erence)?\.?\s*(?:no\.?|number|id)?|upi|utr(?:\s*no\.?)?|rrn|ref(?:erence)?\s*(?:no\.?|number|id))\D{0,6}(\d{12})\b""",
         RegexOption.IGNORE_CASE,
     )
 

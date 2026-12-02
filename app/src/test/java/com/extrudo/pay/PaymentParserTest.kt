@@ -40,6 +40,20 @@ class PaymentParserTest {
         assertEquals("512345678901", p.ref)
     }
 
+    // Real messages from the first live test, 2 Dec 2026.
+    @Test fun realPaytmNotification() {
+        val p = PaymentParser.parse("Received ₹543.26 from Kunal Saini · Deposited in your ICICI Bank - 1248 on 02 December at 10:40 PM")!!
+        assertEquals(543.26, p.amount, 0.001)
+        assertEquals("Kunal Saini", p.payer)
+    }
+
+    @Test fun realIciciSms() {
+        val p = PaymentParser.parse("Dear Customer, Acct XX248 is credited with Rs 543.26 on 02-Dec-26 from KUNAL SAINI. UPI:221916094823-ICICI Bank.")!!
+        assertEquals(543.26, p.amount, 0.001)
+        assertEquals("KUNAL SAINI", p.payer)
+        assertEquals("221916094823", p.ref)
+    }
+
     @Test fun ignoresPaymentsYouMade() {
         assertNull(PaymentParser.parse("Paid ₹200 to Airtel"))
         assertNull(PaymentParser.parse("Rs.645.00 debited from A/c XX6847 for UPI payment"))
